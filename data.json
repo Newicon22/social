@@ -1,0 +1,52 @@
+{
+  "aggiornato": "2026-12-02T16:30:00+01:00",
+  "regole": {
+    "giorno": "martedì",
+    "post": "09:00",
+    "reel": "12:30",
+    "bozza": "lunedì 8:50 – arriva la bozza, si programma dopo l'ok di Guido",
+    "nota": "Nomi dei clienti volutamente generici: questa pagina è pubblica."
+  },
+  "uscite": [
+    {"data": "2026-10-13", "ora": "09:00", "tipo": "post", "canali": ["LinkedIn", "Instagram"], "cartella": "01", "prodotto": "Ombrello per evento moda", "stato": "pubblicato", "incipit": "L'eleganza è anche nei dettagli che accompagnano un evento."},
+    {"data": "2026-10-20", "ora": "09:00", "tipo": "post", "canali": ["LinkedIn", "Instagram"], "cartella": "03", "prodotto": "Astuccio Eau de Parfum metallizzato", "stato": "pubblicato", "incipit": "Un profumo si sceglie prima con gli occhi."},
+    {"data": "2026-11-10", "ora": "09:30", "tipo": "post", "canali": ["LinkedIn", "Instagram"], "cartella": "04", "prodotto": "Astuccio Eau de Toilette pop", "stato": "pubblicato", "incipit": "Il primo incontro con una fragranza avviene sullo scaffale."},
+    {"data": "2026-11-10", "ora": "11:50", "tipo": "reel", "canali": ["Instagram"], "cartella": "04", "prodotto": "Astuccio Eau de Toilette pop", "stato": "pubblicato", "incipit": "Primo reel con musica originale."},
+    {"data": "2026-11-17", "ora": "09:30", "tipo": "post", "canali": ["LinkedIn", "Instagram"], "cartella": "05", "prodotto": "Acqua in brick · kit evento", "stato": "pubblicato", "incipit": "Anche il gesto più semplice può parlare la lingua di un brand."},
+    {"data": "2026-11-17", "ora": "12:00", "tipo": "reel", "canali": ["Instagram"], "cartella": "05", "prodotto": "Acqua in brick · kit evento", "stato": "pubblicato", "incipit": "Musica summer house originale."},
+    {"data": "2026-11-24", "ora": "09:35", "tipo": "post", "canali": ["LinkedIn", "Instagram"], "cartella": "06", "prodotto": "Spray mani · kit evento", "stato": "pubblicato", "incipit": "Il lusso si riconosce anche in ciò che sta nel palmo di una mano."},
+    {"data": "2026-11-24", "ora": "12:30", "tipo": "reel", "canali": ["Instagram"], "cartella": "06", "prodotto": "Spray mani · kit evento", "stato": "pubblicato", "incipit": "Musica: Sweet Life (Luxury Chill)."},
+    {"data": "2026-12-01", "ora": "09:00", "tipo": "post", "canali": ["LinkedIn", "Instagram"], "cartella": "07", "prodotto": "Fazzolettini · kit evento", "stato": "pubblicato", "incipit": "Ogni progetto ben pensato ha un ultimo tassello che lo completa."},
+    {"data": "2026-12-01", "ora": "12:30", "tipo": "reel", "canali": ["Instagram"], "cartella": "07", "prodotto": "Fazzolettini · kit evento", "stato": "pubblicato", "incipit": "Musica: Elegant."},
+    {"data": "2026-12-08", "ora": "09:00", "tipo": "post", "canali": ["LinkedIn", "Instagram"], "cartella": "13", "prodotto": "Power bank in cuoio", "stato": "programmato", "incipit": "Il servizio, nel lusso, passa anche da ciò che non si vede."},
+    {"data": "2026-12-08", "ora": "12:30", "tipo": "reel", "canali": ["Instagram"], "cartella": "13", "prodotto": "Power bank in cuoio", "stato": "programmato", "incipit": "Musica: Lounge Chill."},
+    {"data": "2026-12-15", "ora": "09:00", "tipo": "post", "canali": ["LinkedIn", "Instagram"], "cartella": "09", "prodotto": "Bottiglia d'acqua in vetro · boutique", "stato": "programmato", "incipit": "Il benvenuto in boutique comincia da un bicchiere d'acqua."},
+    {"data": "2026-12-15", "ora": "12:30", "tipo": "reel", "canali": ["Instagram"], "cartella": "09", "prodotto": "Bottiglia d'acqua in vetro · boutique", "stato": "programmato", "incipit": "Musica: Sensual Lounge."},
+    {"data": "2026-12-22", "ora": "09:00", "tipo": "post", "canali": ["LinkedIn", "Instagram"], "cartella": "11", "prodotto": "Bicchiere di carta · lancio caffè", "stato": "programmato", "incipit": "Un lancio si racconta anche durante la pausa caffè."},
+    {"data": "2026-12-22", "ora": "12:30", "tipo": "reel", "canali": ["Instagram"], "cartella": "11", "prodotto": "Bicchiere di carta · lancio caffè", "stato": "programmato", "incipit": "Musica: Lounge Chill Nu Jazz Restaurant."}
+  ],
+  "archivio": [
+    {"n": "01", "prodotto": "Ombrello per evento moda", "stato": "pubblicato"},
+    {"n": "02", "prodotto": "Teca / portaombrelli in plexiglass", "stato": "foto", "manca": "Foto nuove: le attuali hanno finestra, scrivania e cavi sullo sfondo"},
+    {"n": "03", "prodotto": "Astuccio Eau de Parfum metallizzato", "stato": "pubblicato"},
+    {"n": "04", "prodotto": "Astuccio Eau de Toilette pop", "stato": "pubblicato"},
+    {"n": "05", "prodotto": "Acqua in brick · kit evento", "stato": "pubblicato"},
+    {"n": "06", "prodotto": "Spray mani · kit evento", "stato": "pubblicato"},
+    {"n": "07", "prodotto": "Fazzolettini · kit evento", "stato": "pubblicato"},
+    {"n": "08", "prodotto": "Penna con touch pen New Icon", "stato": "foto", "manca": "Foto nuove (lo scontorno non riesce) + note.txt da compilare"},
+    {"n": "09", "prodotto": "Bottiglia d'acqua in vetro · boutique", "stato": "programmato"},
+    {"n": "10", "prodotto": "Shopper in carta cuoio con laccio verde", "stato": "info", "manca": "note.txt: cliente, occasione, lavorazioni, si può nominare?"},
+    {"n": "11", "prodotto": "Bicchiere di carta · lancio caffè", "stato": "programmato"},
+    {"n": "12", "prodotto": "Coppia di astucci Eau de Parfum", "stato": "info", "manca": "note.txt: cliente, occasione, lavorazioni, si può nominare?"},
+    {"n": "13", "prodotto": "Power bank in cuoio", "stato": "programmato"},
+    {"n": "14", "prodotto": "Espositori in plexiglass", "stato": "info", "manca": "note.txt: cliente, occasione, lavorazioni, si può nominare?"},
+    {"n": "15", "prodotto": "Shopper in carta avorio con nastro blu", "stato": "info", "manca": "note.txt: cliente, occasione, lavorazioni, si può nominare?"},
+    {"n": "16", "prodotto": "Serie di 4 astucci neri con basi oro", "stato": "info", "manca": "note.txt: cliente, occasione, lavorazioni, si può nominare?"},
+    {"n": "17", "prodotto": "Scatola rigida con stampa paisley", "stato": "info", "manca": "note.txt: cliente, occasione, lavorazioni, si può nominare?"},
+    {"n": "18", "prodotto": "Targhetta nera con logo · arredo", "stato": "info", "manca": "note.txt: cliente, occasione, lavorazioni, si può nominare?"},
+    {"n": "19", "prodotto": "Badge magnetico in metallo", "stato": "info", "manca": "note.txt: cliente, occasione, lavorazioni, si può nominare?"},
+    {"n": "20", "prodotto": "Ventaglio in legno e tela", "stato": "info", "manca": "note.txt: cliente, occasione, lavorazioni, si può nominare?"},
+    {"n": "21", "prodotto": "Biglietto con carta piantabile", "stato": "info", "manca": "note.txt: cliente, occasione, lavorazioni, si può nominare?"},
+    {"n": "22", "prodotto": "Cofanetto nero e targa in plexiglass · moda", "stato": "info", "manca": "note.txt: cliente, occasione, lavorazioni, si può nominare?"}
+  ]
+}

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Icon · Social</title>
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f1ec; --card:#fffdfa; --ink:#141312; --muted:#6f6a63; --line:#e3ddd4;
+  --pub:#2f6b4f; --pub-bg:#e3efe8; --prog:#1f4f8a; --prog-bg:#e2eaf5;
+  --warn:#9a5b12; --warn-bg:#f7ead7; --bad:#9b2c2c; --bad-bg:#f6e1df; --gold:#b08d57;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121110; --card:#1b1a18; --ink:#f1ede6; --muted:#a49d93; --line:#2e2b27;
+    --pub:#7cc4a0; --pub-bg:#1d2e25; --prog:#8fb3e6; --prog-bg:#1c2638;
+    --warn:#e2b06a; --warn-bg:#33281a; --bad:#ec9a9a; --bad-bg:#3a2020; }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.5 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 64px}
+header{display:flex;align-items:flex-end;gap:16px;padding:0 0 22px;border-bottom:1px solid var(--line);margin-bottom:26px}
+header img{width:64px;height:72px;display:block}
+header .t{padding-bottom:4px}
+.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+h1{font:500 34px/1.05 "Cormorant Garamond",Georgia,serif;margin:4px 0 0;letter-spacing:.01em}
+h2{font:500 24px/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 14px}
+.upd{margin-left:auto;text-align:right;font-size:12px;color:var(--muted);padding-bottom:4px}
+section{margin:0 0 34px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi .v{font:500 26px/1.1 "Cormorant Garamond",Georgia,serif;margin-top:6px}
+.kpi .s{font-size:13px;color:var(--muted);margin-top:4px}
+.alert{background:var(--warn-bg);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);border-radius:14px;padding:16px 18px}
+.alert h2{color:var(--warn);font-size:22px;margin-bottom:8px}
+.alert ul{margin:0;padding-left:18px}
+.alert li{margin:4px 0}
+.alert.ok{background:var(--pub-bg);border-color:color-mix(in srgb,var(--pub) 35%,transparent)}
+.alert.ok h2{color:var(--pub)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+/* calendario */
+.calhead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.calhead h2{margin:0;text-transform:capitalize}
+.calhead .sp{flex:1}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:center;padding:2px 0}
+.day{min-height:84px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px;font-size:12px;position:relative}
+.day.out{opacity:.35}
+.day.tue{border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
+.day.today{outline:2px solid var(--ink);outline-offset:-1px}
+.day .num{font-weight:500;color:var(--muted)}
+.day.empty-slot::after{content:"vuoto";position:absolute;right:6px;bottom:6px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--bad)}
+.ev{display:block;margin-top:4px;border-radius:6px;padding:3px 5px;font-size:11px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;border:0;width:100%;text-align:left}
+.ev.pubblicato{background:var(--pub-bg);color:var(--pub)}
+.ev.programmato{background:var(--prog-bg);color:var(--prog)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+/* lista */
+.week{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:150px 1fr;gap:12px}
+.week:first-of-type{border-top:0}
+.week .d{font:500 19px/1.2 "Cormorant Garamond",Georgia,serif}
+.week .d small{display:block;font:400 12px Inter,sans-serif;color:var(--muted);letter-spacing:.04em}
+.item{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
+.item:last-child{margin-bottom:0}
+.tag{flex:none;font-size:10px;letter-spacing:.16em;text-transform:uppercase;border-radius:999px;padding:3px 8px;font-weight:500}
+.tag.pubblicato{background:var(--pub-bg);color:var(--pub)}
+.tag.programmato{background:var(--prog-bg);color:var(--prog)}
+.tag.vuoto{background:var(--bad-bg);color:var(--bad)}
+.item .what{font-weight:500}
+.item .meta{font-size:12px;color:var(--muted)}
+.item q{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:16px;color:var(--ink);quotes:"“" "”"}
+/* archivio */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{font-variant-numeric:tabular-nums;color:var(--muted);width:44px}
+.st{font-size:10px;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:3px 8px;white-space:nowrap;font-weight:500}
+.st.pubblicato{background:var(--pub-bg);color:var(--pub)}
+.st.programmato{background:var(--prog-bg);color:var(--prog)}
+.st.info{background:var(--warn-bg);color:var(--warn)}
+.st.foto{background:var(--bad-bg);color:var(--bad)}
+.st.pronto{background:var(--prog-bg);color:var(--prog)}
+.manca{font-size:12px;color:var(--muted)}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px}
+.how b{display:block;font:500 18px "Cormorant Garamond",Georgia,serif;margin-bottom:4px}
+footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);max-width:460px;width:calc(100% - 32px);padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+@media (max-width:760px){
+  .kpis,.how{grid-template-columns:1fr 1fr}
+  h1{font-size:28px}
+  .day{min-height:58px;padding:4px}
+  .ev{font-size:0;padding:0;height:6px;margin-top:3px}
+  .day.empty-slot::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--bad);right:5px;bottom:5px}
+  .week{grid-template-columns:1fr;gap:6px}
+  .upd{display:none}
+  td.hide{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="logo.png" alt="New Icon">
+    <div class="t"><div class="eyebrow">LinkedIn · Instagram</div><h1>Programmazione social</h1></div>
+    <div class="upd" id="upd"></div>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+  <section id="manca"></section>
+
+  <section class="card">
+    <div class="calhead">
+      <button id="prev" aria-label="Mese precedente">‹</button>
+      <h2 id="mese"></h2>
+      <button id="next" aria-label="Mese successivo">›</button>
+      <div class="sp"></div>
+      <button id="oggi">Oggi</button>
+    </div>
+    <div class="grid" id="cal"></div>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--pub)"></span>Pubblicato</span>
+      <span><span class="dot" style="background:var(--prog)"></span>Programmato</span>
+      <span><span class="dot" style="background:var(--bad)"></span>Martedì senza contenuto</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="calhead"><h2>Uscite</h2><div class="sp"></div>
+      <button id="fProssime" class="on">Prossime</button><button id="fTutte">Tutte</button></div>
+    <div class="card" id="lista"></div>
+  </section>
+
+  <section>
+    <h2>Archivio prodotti</h2>
+    <div class="filters" id="filtri"></div>
+    <div class="card" style="padding:0 6px"><table><thead><tr><th>N.</th><th>Prodotto</th><th>Stato</th><th class="hide">Cosa manca</th></tr></thead><tbody id="arch"></tbody></table></div>
+  </section>
+
+  <section>
+    <h2>Come funziona</h2>
+    <div class="how">
+      <div><b>Archivio</b>Foto nuove in “archivio linkedin new icon”, una cartella per prodotto con note.txt compilato.</div>
+      <div><b>Lunedì 8:50</b>Arriva la bozza: immagini, reel e testi del prodotto della settimana.</div>
+      <div><b>Ok di Guido</b>Dopo l'ok si programma tutto come New Icon.</div>
+      <div><b>Martedì</b>Post LinkedIn + Instagram alle <span id="hPost">9:00</span>, reel Instagram alle <span id="hReel">12:30</span>.</div>
+    </div>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+
+<dialog id="dlg"><div id="dlgBody"></div><p style="text-align:right;margin:16px 0 0"><button onclick="dlg.close()">Chiudi</button></p></dialog>
+
+<script>
+const MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const GG=['dom','lun','mar','mer','gio','ven','sab'];
+const ST_LABEL={pubblicato:'Pubblicato',programmato:'Programmato',info:'Mancano info',foto:'Da rifotografare',pronto:'Pronto da preparare'};
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function fmt(dIso,lungo){const d=new Date(dIso+'T12:00:00');return (lungo?GG[d.getDay()]+' ':'')+d.getDate()+' '+MESI[d.getMonth()];}
+let D, view, soloProssime=true, filtro='tutti';
+const now=new Date();
+
+fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(init).catch(e=>{
+  document.getElementById('kpis').innerHTML='<div class="alert">Impossibile leggere data.json: '+esc(e.message)+'</div>';
+});
+
+function init(data){
+  D=data;
+  // un'uscita programmata con data/ora passata risulta pubblicata
+  D.uscite.forEach(u=>{u.when=new Date(u.data+'T'+u.ora+':00'); if(u.stato==='programmato'&&u.when<now) u.stato='pubblicato';});
+  D.uscite.sort((a,b)=>a.when-b.when);
+  const p=D.regole||{}; if(p.post) hPost.textContent=p.post; if(p.reel) hReel.textContent=p.reel;
+  const a=new Date(D.aggiornato); upd.innerHTML='Aggiornato<br>'+a.getDate()+' '+MESI[a.getMonth()]+' '+a.getFullYear()+', '+pad(a.getHours())+':'+pad(a.getMinutes());
+  foot.textContent=(p.nota||'')+' Dati in data.json, aggiornati da Claude a ogni programmazione.';
+  view=new Date(now.getFullYear(),now.getMonth(),1);
+  kpis(); manca(); cal(); lista(); archivio();
+  prev.onclick=()=>{view.setMonth(view.getMonth()-1);cal();};
+  next.onclick=()=>{view.setMonth(view.getMonth()+1);cal();};
+  oggi.onclick=()=>{view=new Date(now.getFullYear(),now.getMonth(),1);cal();};
+  fProssime.onclick=()=>{soloProssime=true;fProssime.classList.add('on');fTutte.classList.remove('on');lista();};
+  fTutte.onclick=()=>{soloProssime=false;fTutte.classList.add('on');fProssime.classList.remove('on');lista();};
+}
+
+function martediVuoti(n){ // prossimi n martedì senza uscite, da oggi
+  const out=[]; const d=new Date(now); d.setHours(12,0,0,0);
+  while(d.getDay()!==2) d.setDate(d.getDate()+1);
+  const giorni=new Set(D.uscite.map(u=>u.data));
+  for(let i=0;i<n;i++){ if(!giorni.has(iso(d))) out.push(iso(d)); d.setDate(d.getDate()+7); }
+  return out;
+}
+
+function kpis(){
+  const fut=D.uscite.filter(u=>u.when>=now);
+  const prox=fut[0];
+  const ultima=D.uscite.filter(u=>u.stato==='programmato').slice(-1)[0];
+  const pub=D.uscite.filter(u=>u.stato==='pubblicato').length;
+  const daFare=D.archivio.filter(x=>x.stato==='info'||x.stato==='foto'||x.stato==='pronto').length;
+  const k=[
+    ['Prossima uscita', prox?fmt(prox.data,true):'—', prox?prox.ora+' · '+(prox.tipo==='reel'?'Reel':'Post')+' · '+esc(prox.prodotto):'Nessuna uscita programmata'],
+    ['Coperti fino al', ultima?fmt(ultima.data):'—', fut.length+' contenuti programmati'],
+    ['Già pubblicati', pub, 'post e reel da ottobre'],
+    ['In archivio da preparare', daFare, 'prodotti senza post']
+  ];
+  document.getElementById('kpis').innerHTML=k.map(x=>`<div class="kpi"><div class="eyebrow">${x[0]}</div><div class="v">${x[1]}</div><div class="s">${x[2]}</div></div>`).join('');
+}
+
+function manca(){
+  const vuoti=martediVuoti(8);
+  const info=D.archivio.filter(x=>x.stato==='info');
+  const foto=D.archivio.filter(x=>x.stato==='foto');
+  const li=[];
+  if(vuoti.length) li.push(`<li><b>Martedì senza contenuto:</b> ${vuoti.map(d=>fmt(d)).join(', ')}.</li>`);
+  if(info.length) li.push(`<li><b>Mancano le informazioni</b> (note.txt da compilare) per ${info.length} prodotti: ${info.map(x=>x.n).join(', ')}. Senza queste non si può scrivere il post.</li>`);
+  if(foto.length) li.push(`<li><b>Da rifotografare:</b> ${foto.map(x=>x.n+' '+esc(x.prodotto)).join('; ')}.</li>`);
+  const el=document.getElementById('manca');
+  el.innerHTML = li.length
+    ? `<div class="alert"><h2>Cosa manca</h2><ul>${li.join('')}</ul></div>`
+    : `<div class="alert ok"><h2>Tutto coperto</h2>Le prossime 8 settimane hanno già un contenuto.</div>`;
+}
+
+function cal(){
+  mese.textContent=MESI[view.getMonth()]+' '+view.getFullYear();
+  const first=new Date(view); const start=new Date(first); const off=(first.getDay()+6)%7; start.setDate(1-off);
+  const byDay={}; D.uscite.forEach(u=>(byDay[u.data]=byDay[u.data]||[]).push(u));
+  const vuoti=new Set(martediVuoti(26));
+  let h=['lun','mar','mer','gio','ven','sab','dom'].map(x=>`<div class="dow">${x}</div>`).join('');
+  for(let i=0;i<42;i++){
+    const d=new Date(start); d.setDate(start.getDate()+i); const k=iso(d);
+    const cls=['day']; if(d.getMonth()!==view.getMonth()) cls.push('out'); if(d.getDay()===2) cls.push('tue');
+    if(k===iso(now)) cls.push('today'); if(vuoti.has(k)) cls.push('empty-slot');
+    const evs=(byDay[k]||[]).map(u=>`<button class="ev ${u.stato}" onclick="det('${u.data}')" title="${esc(u.prodotto)}">${u.ora} ${u.tipo==='reel'?'Reel':'Post'} · ${esc(u.prodotto)}</button>`).join('');
+    h+=`<div class="${cls.join(' ')}"><div class="num">${d.getDate()}</div>${evs}</div>`;
+    if(i>=34&&d.getMonth()!==view.getMonth()&&d.getDay()===0) break;
+  }
+  document.getElementById('cal').innerHTML=h;
+}
+
+function det(dIso){
+  const us=D.uscite.filter(u=>u.data===dIso);
+  dlgBody.innerHTML=`<div class="eyebrow">${fmt(dIso,true)}</div>`+us.map(u=>`
+    <div style="margin-top:14px"><span class="tag ${u.stato}">${ST_LABEL[u.stato]}</span>
+    <div style="font-weight:500;margin-top:6px">${u.ora} · ${u.tipo==='reel'?'Reel':'Post'} · ${esc(u.prodotto)}</div>
+    <div class="manca">${u.canali.join(' + ')} · cartella ${u.cartella}</div>
+    <q style="display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;margin-top:6px">${esc(u.incipit)}</q></div>`).join('');
+  dlg.showModal();
+}
+
+function lista(){
+  const set=soloProssime?D.uscite.filter(u=>u.when>=new Date(now.getFullYear(),now.getMonth(),now.getDate())):[...D.uscite].reverse();
+  const byDay={}; set.forEach(u=>(byDay[u.data]=byDay[u.data]||[]).push(u));
+  let keys=Object.keys(byDay);
+  if(soloProssime){ martediVuoti(8).forEach(v=>{ if(!byDay[v]){ byDay[v]=[]; keys.push(v);} }); keys.sort(); }
+  const html=keys.map(k=>{
+    const us=byDay[k];
+    const body=us.length? us.sort((a,b)=>a.when-b.when).map(u=>`<div class="item"><span class="tag ${u.stato}">${u.tipo==='reel'?'Reel':'Post'}</span><div><div class="what">${esc(u.prodotto)}</div><div class="meta">${u.ora} · ${u.canali.join(' + ')} · ${ST_LABEL[u.stato]} · cartella ${u.cartella}</div>${u.tipo==='post'?`<q>${esc(u.incipit)}</q>`:''}</div></div>`).join('')
+      : `<div class="item"><span class="tag vuoto">Vuoto</span><div><div class="what">Nessun contenuto</div><div class="meta">Serve un prodotto con foto e note.txt compilato</div></div></div>`;
+    return `<div class="week"><div class="d">${fmt(k)}<small>${GG[new Date(k+'T12:00').getDay()]} ${new Date(k+'T12:00').getFullYear()}</small></div><div>${body}</div></div>`;
+  }).join('');
+  document.getElementById('lista').innerHTML=html||'<p class="manca">Nessuna uscita.</p>';
+}
+
+function archivio(){
+  const cnt={tutti:D.archivio.length}; D.archivio.forEach(x=>cnt[x.stato]=(cnt[x.stato]||0)+1);
+  const ord=['tutti','info','foto','pronto','programmato','pubblicato'].filter(k=>cnt[k]);
+  filtri.innerHTML=ord.map(k=>`<button class="${k===filtro?'on':''}" onclick="filtro='${k}';archivio()">${k==='tutti'?'Tutti':ST_LABEL[k]} · ${cnt[k]}</button>`).join('');
+  const rows=D.archivio.filter(x=>filtro==='tutti'||x.stato===filtro);
+  arch.innerHTML=rows.map(x=>`<tr><td class="n">${x.n}</td><td>${esc(x.prodotto)}<div class="manca" style="display:none"></div></td><td><span class="st ${x.stato}">${ST_LABEL[x.stato]||x.stato}</span></td><td class="manca hide">${esc(x.manca||'')}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
